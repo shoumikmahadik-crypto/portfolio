@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shoumik | Industry 4.0 & Mechanical Engineer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              950: '#060a12',
+              900: '#0b1120',
+              850: '#101828',
+              800: '#172033',
+            },
+            cyan: {
+              400: '#22d3ee',
+              500: '#06b6d4',
+            },
+            electric: '#38bdf8',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Subtle Blueprint Grid Background */
+    .blueprint-grid {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+    }
+
+    .blueprint-grid-dense {
+      background-size: 16px 16px;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060a12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0891b2;
+    }
+
+    /* Modal Transition */
+    .modal-enter {
+      animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Slow rotation for technical SVG graphic */
+    .spin-slow {
+      animation: spinSlow 28s linear infinite;
+    }
+    .spin-reverse {
+      animation: spinReverse 20s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 blueprint-grid overflow-x-hidden">
+
+  <!-- Ambient Top Glow -->
+  <div class="fixed inset-x-0 top-0 h-[500px] bg-gradient-to-b from-cyan-500/10 via-sky-500/5 to-transparent pointer-events-none -z-10"></div>
+
+  <!-- Navigation Bar -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 border border-cyan-500/40 flex items-center justify-center group-hover:border-cyan-400 transition-colors shadow-lg shadow-cyan-500/10">
+          <svg class="w-5 h-5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-bold text-slate-100 tracking-tight text-base">Shoumik</span>
+          <span class="font-mono text-[10px] text-cyan-400 tracking-widest uppercase">IND 4.0 // MECH</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-1">
+        <a href="#about" class="px-3.5 py-2 text-sm text-slate-300 hover:text-cyan-400 rounded-lg hover:bg-slate-900/70 transition-colors">About</a>
+        <a href="#experience" class="px-3.5 py-2 text-sm text-slate-300 hover:text-cyan-400 rounded-lg hover:bg-slate-900/70 transition-colors">Experience</a>
+        <a href="#projects" class="px-3.5 py-2 text-sm text-slate-300 hover:text-cyan-400 rounded-lg hover:bg-slate-900/70 transition-colors">Projects</a>
+        <a href="#skills" class="px-3.5 py-2 text-sm text-slate-300 hover:text-cyan-400 rounded-lg hover:bg-slate-900/70 transition-colors">Skills</a>
+        <a href="#contact" class="ml-3 px-4 py-2 text-sm font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/40 rounded-lg hover:bg-cyan-500 hover:text-slate-950 transition-all">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-900 border border-slate-800">
+        <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-slate-950/95 border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+      <a href="#about" class="mobile-link block px-3 py-2.5 text-sm text-slate-300 hover:text-cyan-400 hover:bg-slate-900 rounded-lg">About</a>
+      <a href="#experience" class="mobile-link block px-3 py-2.5 text-sm text-slate-300 hover:text-cyan-400 hover:bg-slate-900 rounded-lg">Experience</a>
+      <a href="#projects" class="mobile-link block px-3 py-2.5 text-sm text-slate-300 hover:text-cyan-400 hover:bg-slate-900 rounded-lg">Projects</a>
+      <a href="#skills" class="mobile-link block px-3 py-2.5 text-sm text-slate-300 hover:text-cyan-400 hover:bg-slate-900 rounded-lg">Skills</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 text-sm font-medium text-cyan-400 bg-cyan-500/10 border border-cyan-500/30 rounded-lg mt-2 text-center">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 lg:pt-40 lg:pb-32 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Content -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Location & Status Badge -->
+            <div class="inline-flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-xs font-mono text-cyan-300 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                Berlin, Germany
+              </span>
+              <span class="font-mono text-xs text-slate-400 uppercase tracking-wider">52.5200° N, 13.4050° E</span>
+            </div>
+
+            <!-- Main Heading -->
+            <div class="space-y-3">
+              <p class="font-mono text-cyan-400 text-sm tracking-widest uppercase">Hello, I'm</p>
+              <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight">
+                Shoumik
+              </h1>
+              <h2 class="text-xl sm:text-2xl lg:text-3xl font-semibold text-slate-200 leading-snug">
+                Industry 4.0 &amp; Mechanical Engineer
+                <span class="text-cyan-400">|</span>
+                <span class="bg-gradient-to-r from-cyan-400 to-sky-400 bg-clip-text text-transparent">Robotics, Automation &amp; Simulation</span>
+              </h2>
+            </div>
+
+            <!-- Subtext -->
+            <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+              M.Sc. candidate in Industry 4.0 at SRH Berlin specializing in robotics, automation, additive manufacturing, and digital twins. Bridging mechanical engineering fundamentals with intelligent data-driven systems.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-cyan-500 text-slate-950 font-semibold text-sm hover:bg-cyan-400 transition-all shadow-lg shadow-cyan-500/20">
+                View Projects
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 font-medium text-sm hover:border-cyan-400/60 hover:text-cyan-300 transition-all">
+                Get in Touch
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Quick Technical Spec Bar -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-xl">
+              <div>
+                <div class="font-mono text-xl sm:text-2xl font-bold text-white">M.Sc.</div>
+                <div class="text-xs text-slate-400 mt-0.5">Industry 4.0 @ SRH</div>
+              </div>
+              <div>
+                <div class="font-mono text-xl sm:text-2xl font-bold text-cyan-400">7+</div>
+                <div class="text-xs text-slate-400 mt-0.5">Featured Projects</div>
+              </div>
+              <div>
+                <div class="font-mono text-xl sm:text-2xl font-bold text-white">1 Yr</div>
+                <div class="text-xs text-slate-400 mt-0.5">Industrial Eng.</div>
+              </div>
+            </div>
+
+            <!-- Direct Engineering Links -->
+            <div class="flex flex-wrap items-center gap-3 pt-2 text-xs font-mono">
+              <a href="mailto:shoumik@example.com" class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-slate-300 hover:border-cyan-400 hover:text-cyan-300 transition-colors">
+                Email
+              </a>
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-slate-300 hover:border-cyan-400 hover:text-cyan-300 transition-colors">
+                LinkedIn
+              </a>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-slate-300 hover:border-cyan-400 hover:text-cyan-300 transition-colors">
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Precision SVG Schematic Graphic -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center">
+              <!-- Outer Blueprint Ring -->
+              <svg class="absolute inset-0 w-full h-full spin-slow" viewBox="0 0 400 400" fill="none">
+                <circle cx="200" cy="200" r="185" stroke="rgba(34,211,238,0.18)" stroke-width="1" stroke-dasharray="6 8"/>
+                <circle cx="200" cy="200" r="158" stroke="rgba(56,189,248,0.12)" stroke-width="1"/>
+                <!-- Degree ticks -->
+                <path d="M200 10v14M200 376v14M10 200h14M376 200h14" stroke="rgba(34,211,238,0.6)" stroke-width="2"/>
+                <path d="M65 65l10 10M325 325l10 10M335 65l-10 10M75 325l-10 10" stroke="rgba(34,211,238,0.35)" stroke-width="1.5"/>
+              </svg>
+
+              <!-- Counter-Rotating Inner Gear/Bearing Ring -->
+              <svg class="absolute w-3/4 h-3/4 spin-reverse" viewBox="0 0 300 300" fill="none">
+                <circle cx="150" cy="150" r="115" stroke="rgba(34,211,238,0.3)" stroke-width="1.5" stroke-dasharray="28 12"/>
+                <circle cx="150" cy="150" r="88" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+                <!-- Bearing nodes -->
+                <circle cx="150" cy="48" r="7" fill="#0b1120" stroke="#22d3ee" stroke-width="1.8"/>
+                <circle cx="238" cy="99" r="7" fill="#0b1120" stroke="#22d3ee" stroke-width="1.8"/>
+                <circle cx="238" cy="201" r="7" fill="#0b1120" stroke="#22d3ee" stroke-width="1.8"/>
+                <circle cx="150" cy="252" r="7" fill="#0b1120" stroke="#22d3ee" stroke-width="1.8"/>
+                <circle cx="62" cy="201" r="7" fill="#0b1120" stroke="#22d3ee" stroke-width="1.8"/>
+                <circle cx="62" cy="99" r="7" fill="#0b1120" stroke="#22d3ee" stroke-width="1.8"/>
+              </svg>
+
+              <!-- Center Core Card -->
+              <div class="relative z-10 w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-slate-900/90 border border-cyan-500/40 backdrop-blur-md flex flex-col items-center justify-center text-center shadow-2xl shadow-cyan-500/10 p-4">
+                <span class="font-mono text-[10px] text-cyan-400 tracking-widest uppercase">SYS.READY</span>
+                <svg class="w-10 h-10 text-cyan-400 my-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span class="font-mono text-[11px] text-slate-300">CAD • FEA • AI</span>
+              </div>
+
+              <!-- Floating Labels -->
+              <div class="hidden sm:block absolute -top-2 right-6 px-2.5 py-1 rounded bg-slate-900/90 border border-slate-700 font-mono text-[10px] text-cyan-300">
+                DIGITAL TWIN
+              </div>
+              <div class="hidden sm:block absolute bottom-4 -left-2 px-2.5 py-1 rounded bg-slate-900/90 border border-slate-700 font-mono text-[10px] text-sky-300">
+                AUTONOMOUS ROBOTICS
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT & EDUCATION SECTION -->
+    <section id="about" class="py-20 border-t border-slate-800/80 bg-slate-900/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="font-mono text-xs text-cyan-400 tracking-widest uppercase">01 // Academic Background</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">About &amp; Education</h2>
+          </div>
+          <p class="text-slate-400 text-sm max-w-md">
+            Combining core mechanical engineering principles with modern automation, simulation, and intelligent manufacturing systems.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Master's Degree Card -->
+          <div class="group relative rounded-xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 hover:border-cyan-500/50 transition-all duration-300">
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <div class="w-12 h-12 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                </svg>
+              </div>
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">M.Sc. Candidate</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">M.Sc. in Industry 4.0</h3>
+            <p class="text-sm font-medium text-cyan-400 mt-1">SRH Berlin University of Applied Sciences</p>
+            <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+              Specializing in Robotics, Automation &amp; 3D Manufacturing. Focused on integrating physical production systems with digital intelligence, simulation models, and data-driven diagnostics.
+            </p>
+
+            <!-- Coursework Tags -->
+            <div class="mt-6">
+              <div class="font-mono text-[11px] text-slate-400 uppercase tracking-wider mb-3">Key Coursework</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs text-slate-300">Industrial Automation</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs text-slate-300">Additive Manufacturing Technologies</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs text-slate-300">Material Sciences</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs text-slate-300">Modelling, Simulation &amp; Digital Twin</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs text-slate-300">Autonomous Robotics</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs text-slate-300">Data-Driven Systems</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bachelor's Degree Card -->
+          <div class="group relative rounded-xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 hover:border-cyan-500/50 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="w-12 h-12 rounded-lg bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                  </svg>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">Undergraduate</span>
+              </div>
+
+              <h3 class="text-xl font-bold text-white group-hover:text-sky-300 transition-colors">B.E. in Mechanical Engineering</h3>
+              <p class="text-sm font-medium text-sky-400 mt-1">Core Engineering Foundation</p>
+              <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                Built a rigorous foundation in thermodynamics, fluid mechanics, machine design, CAD/CAM, and finite element analysis (FEA), applying theoretical mechanics to real-world industrial hardware and prototyping.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-slate-800/80 grid grid-cols-2 gap-4">
+              <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+                <div class="font-mono text-xs text-slate-400">FOCUS</div>
+                <div class="text-sm font-medium text-slate-200 mt-1">Design &amp; FEA</div>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+                <div class="font-mono text-xs text-slate-400">DOMAIN</div>
+                <div class="text-sm font-medium text-slate-200 mt-1">Manufacturing</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EXPERIENCE SECTION -->
+    <section id="experience" class="py-20 border-t border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <span class="font-mono text-xs text-cyan-400 tracking-widest uppercase">02 // Industry History</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Experience</h2>
+        </div>
+
+        <div class="relative border-l-2 border-slate-800 ml-3 sm:ml-4 pl-6 sm:pl-10">
+          <!-- Timeline Node -->
+          <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-950 border-2 border-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.6)]"></div>
+
+          <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 hover:border-cyan-500/40 transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold text-white">Industrial Engineering</h3>
+                <div class="flex flex-wrap items-center gap-2 mt-1">
+                  <span class="text-cyan-400 font-medium">LIZ Engineering</span>
+                  <span class="text-slate-600">•</span>
+                  <span class="text-slate-400 text-sm">Navi Mumbai, India</span>
+                </div>
+              </div>
+              <span class="inline-flex self-start sm:self-auto items-center px-3 py-1 rounded-full bg-slate-800 border border-slate-700 font-mono text-xs text-cyan-300">
+                1 Year Experience
+              </span>
+            </div>
+
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+              Contributed to the manufacturing and quality assurance of <span class="text-white font-medium">Liquid Petroleum and Industrial Petrol Tankers</span>, ensuring strict compliance with safety, structural, and production standards.
+            </p>
+
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-lg bg-slate-950/70 border border-slate-800/90">
+                <div class="font-mono text-xs text-cyan-400 mb-1.5">01. DESIGN</div>
+                <h4 class="text-sm font-semibold text-white mb-1">Component Design</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">Detailed mechanical component design and engineering drawing review for tanker assemblies.</p>
+              </div>
+              <div class="p-4 rounded-lg bg-slate-950/70 border border-slate-800/90">
+                <div class="font-mono text-xs text-cyan-400 mb-1.5">02. OPERATIONS</div>
+                <h4 class="text-sm font-semibold text-white mb-1">Production Planning</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">Coordinated workflow schedules, material readiness, and shop-floor execution.</p>
+              </div>
+              <div class="p-4 rounded-lg bg-slate-950/70 border border-slate-800/90">
+                <div class="font-mono text-xs text-cyan-400 mb-1.5">03. QUALITY</div>
+                <h4 class="text-sm font-semibold text-white mb-1">Process Optimization</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">Optimized manufacturing processes and supported QA inspections to minimize defects.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED PROJECTS SECTION -->
+    <section id="projects" class="py-20 border-t border-slate-800/80 bg-slate-900/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="font-mono text-xs text-cyan-400 tracking-widest uppercase">03 // Engineering Portfolio</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Featured Projects</h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div id="filterTabs" class="flex flex-wrap gap-2">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-cyan-500 text-slate-950 border border-cyan-400">
+              All
+            </button>
+            <button data-filter="robotics-ai" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-500/50 hover:text-cyan-300">
+              Robotics &amp; Diagnostics
+            </button>
+            <button data-filter="cad-sim" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-500/50 hover:text-cyan-300">
+              CAD &amp; Simulation
+            </button>
+            <button data-filter="iot-hw" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-500/50 hover:text-cyan-300">
+              IoT &amp; Hardware
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS for clean modal data binding -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TECHNICAL SKILLS MATRIX -->
+    <section id="skills" class="py-20 border-t border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <span class="font-mono text-xs text-cyan-400 tracking-widest uppercase">04 // Capabilities</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Technical Skills Matrix</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Group 1 -->
+          <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-6 hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300">
+            <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-white mb-4">Programming &amp; Automation</h3>
+            <ul class="space-y-2.5">
+              <li class="flex items-center justify-between text-sm text-slate-300 p-2 rounded-lg bg-slate-950/60 border border-slate-800/80 hover:border-cyan-500/40 transition-colors">
+                <span>Python</span>
+                <span class="font-mono text-[10px] text-cyan-400">Sim Control</span>
+              </li>
+              <li class="flex items-center justify-between text-sm text-slate-300 p-2 rounded-lg bg-slate-950/60 border border-slate-800/80 hover:border-cyan-500/40 transition-colors">
+                <span>MATLAB</span>
+                <span class="font-mono text-[10px] text-slate-400">Analysis</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Group 2 -->
+          <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-6 hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300">
+            <div class="w-10 h-10 rounded-lg bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/>
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-white mb-4">CAD &amp; 3D Design</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800 text-xs text-slate-200 hover:border-sky-400/50 hover:text-sky-300 transition-colors">SolidWorks</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800 text-xs text-slate-200 hover:border-sky-400/50 hover:text-sky-300 transition-colors">Autodesk Inventor</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800 text-xs text-slate-200 hover:border-sky-400/50 hover:text-sky-300 transition-colors">Fusion 360</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800 text-xs text-slate-200 hover:border-sky-400/50 hover:text-sky-300 transition-colors">AutoCAD</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800 text-xs text-slate-200 hover:border-sky-400/50 hover:text-sky-300 transition-colors">Siemens NX</span>
+            </div>
+          </div>
+
+          <!-- Group 3 -->
+          <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-6 hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300">
+            <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-white mb-4">Simulation &amp; Optimization</h3>
+            <ul class="space-y-2.5">
+              <li class="flex items-center justify-between text-sm text-slate-300 p-2 rounded-lg bg-slate-950/60 border border-slate-800/80 hover:border-cyan-500/40 transition-colors">
+                <span>ANSYS</span>
+                <span class="font-mono text-[10px] text-cyan-400">FEA</span>
+              </li>
+              <li class="flex items-center justify-between text-sm text-slate-300 p-2 rounded-lg bg-slate-950/60 border border-slate-800/80 hover:border-cyan-500/40 transition-colors">
+                <span>Siemens HEEDS</span>
+                <span class="font-mono text-[10px] text-cyan-400">MDO</span>
+              </li>
+              <li class="flex items-center justify-between text-sm text-slate-300 p-2 rounded-lg bg-slate-950/60 border border-slate-800/80 hover:border-cyan-500/40 transition-colors">
+                <span>Gazebo</span>
+                <span class="font-mono text-[10px] text-cyan-400">Robotics</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Group 4 -->
+          <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-6 hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300">
+            <div class="w-10 h-10 rounded-lg bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-white mb-4">Core Domains</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800 text-xs text-slate-200 hover:border-sky-400/50 hover:text-sky-300 transition-colors">Robotics</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800 text-xs text-slate-200 hover:border-sky-400/50 hover:text-sky-300 transition-colors">Digital Twin</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800 text-xs text-slate-200 hover:border-sky-400/50 hover:text-sky-300 transition-colors">Additive Manufacturing</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800 text-xs text-slate-200 hover:border-sky-400/50 hover:text-sky-300 transition-colors">Quality Assurance</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800 text-xs text-slate-200 hover:border-sky-400/50 hover:text-sky-300 transition-colors">Production Planning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT SECTION -->
+    <section id="contact" class="py-20 border-t border-slate-800/80 bg-slate-900/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <!-- Left Info -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="font-mono text-xs text-cyan-400 tracking-widest uppercase">05 // Initiate Connection</span>
+              <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Get in Touch</h2>
+              <p class="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
+                Open to opportunities in Industry 4.0, robotics simulation, mechanical design, digital twins, and intelligent manufacturing.
+              </p>
+            </div>
+
+            <div class="space-y-4 pt-2">
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-mono text-[11px] text-slate-400 uppercase">Base Location</div>
+                  <div class="text-sm font-semibold text-white">Berlin, Germany</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                <div class="w-10 h-10 rounded-lg bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-mono text-[11px] text-slate-400 uppercase">Direct Channels</div>
+                  <div class="text-sm font-semibold text-white flex flex-wrap items-center gap-3 mt-0.5">
+                    <a href="mailto:shoumik@example.com" class="text-cyan-400 hover:underline">shoumik@example.com</a>
+                    <span class="text-slate-600">•</span>
+                    <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-cyan-400">LinkedIn</a>
+                    <span class="text-slate-600">•</span>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-cyan-400">GitHub</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form -->
+          <div class="lg:col-span-7">
+            <form id="contactForm" class="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 sm:p-8 space-y-5 shadow-xl">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="name" class="block font-mono text-xs text-slate-300 uppercase mb-2">Name</label>
+                  <input type="text" id="name" required placeholder="Your full name"
+                    class="w-full px-4 py-3 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" />
+                </div>
+                <div>
+                  <label for="email" class="block font-mono text-xs text-slate-300 uppercase mb-2">Email</label>
+                  <input type="email" id="email" required placeholder="you@example.com"
+                    class="w-full px-4 py-3 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" />
+                </div>
+              </div>
+
+              <div>
+                <label for="message" class="block font-mono text-xs text-slate-300 uppercase mb-2">Message</label>
+                <textarea id="message" rows="5" required placeholder="Tell me about your project, role, or engineering challenge..."
+                  class="w-full px-4 py-3 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg bg-cyan-500 text-slate-950 font-semibold text-sm hover:bg-cyan-400 transition-all shadow-lg shadow-cyan-500/20">
+                Send Message
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                </svg>
+              </button>
+
+              <!-- Client-side confirmation feedback -->
+              <div id="formFeedback" class="hidden rounded-lg bg-emerald-500/10 border border-emerald-500/30 p-4 text-sm text-emerald-300 flex items-start gap-3">
+                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <div>
+                  <span class="font-semibold block">Transmission Confirmed</span>
+                  <span class="text-xs text-emerald-200/80">Thank you for reaching out! Your message has been received locally.</span>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="font-mono text-xs text-slate-400">
+        &copy; 2026 Shoumik — Industry 4.0 &amp; Mechanical Engineer
+      </div>
+      <div class="flex flex-wrap items-center gap-4 font-mono text-xs text-slate-400">
+        <a href="mailto:shoumik@example.com" class="hover:text-cyan-400 transition-colors">Email</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">LinkedIn</a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">GitHub</a>
+        <span class="text-slate-600">|</span>
+        <span class="text-slate-500">Berlin, Germany</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="modal-enter relative w-full max-w-2xl rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 p-6 border-b border-slate-800 bg-slate-950/50 blueprint-grid-dense">
+        <div>
+          <span id="modalCategory" class="font-mono text-[11px] text-cyan-400 uppercase tracking-widest"></span>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-white mt-1"></h3>
+        </div>
+        <button id="closeModalBtn" aria-label="Close modal" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
+        <p id="modalDescription" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+
+        <div>
+          <div class="font-mono text-[11px] text-slate-400 uppercase tracking-wider mb-2.5">Key Technical Highlights</div>
+          <ul id="modalHighlights" class="space-y-2 text-sm text-slate-300"></ul>
+        </div>
+
+        <div>
+          <div class="font-mono text-[11px] text-slate-400 uppercase tracking-wider mb-2.5">Tools &amp; Technologies</div>
+          <div id="modalTags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-slate-800 bg-slate-950/50 flex justify-end">
+        <button id="modalCloseFooter" class="px-5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-medium text-white transition-colors">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Project Data
+    const projects = [
+      {
+        id: 'cwru-bearing',
+        title: "Master's Thesis: Deep Groove Ball Bearing Fault Evaluation",
+        category: 'robotics-ai',
+        categoryLabel: 'Robotics & Diagnostics',
+        badge: 'M.Sc. Thesis',
+        shortDesc: 'Data collection and analysis utilizing the Case Western Reserve University (CWRU) bearing dataset to evaluate deep groove ball bearing performance and anomalies.',
+        fullDesc: 'Comprehensive fault evaluation and anomaly detection research centered on deep groove ball bearings. Leveraging the benchmark Case Western Reserve University (CWRU) vibration dataset to classify operating states and detect early-stage bearing degradation.',
+        highlights: [
+          'Systematic data collection, preprocessing, and feature extraction from the CWRU bearing dataset.',
+          'Evaluated vibration signatures to distinguish normal vs. faulty bearing performance.',
+          'Focused on enabling predictive maintenance strategies for Industry 4.0 rotating machinery.'
+        ],
+        tags: ['Python', 'Data Analysis', 'Predictive Maintenance', 'CWRU Dataset'],
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="5.7" r="1"/><circle cx="12" cy="18.3" r="1"/><circle cx="5.7" cy="12" r="1"/><circle cx="18.3" cy="12" r="1"/></svg>`
+      },
+      {
+        id: 'gazebo-robotics',
+        title: 'Gazebo Autonomous Robotics Simulation',
+        category: 'robotics-ai',
+        categoryLabel: 'Robotics & Diagnostics',
+        badge: 'Simulation',
+        shortDesc: 'Developed and integrated a Gazebo-based simulation environment using Python for autonomous robotic navigation and pick-and-place functionality.',
+        fullDesc: 'Engineered a virtual robotic cell in Gazebo controlled via Python scripts. The system simulates real-world physics, sensor feedback, autonomous path navigation, and precise pick-and-place manipulation tasks.',
+        highlights: [
+          'Built and configured the 3D simulation environment within Gazebo.',
+          'Programmed autonomous navigation and pick-and-place control routines in Python.',
+          'Validated robotic workflow logic in a safe digital twin environment prior to hardware deployment.'
+        ],
+        tags: ['Gazebo', 'Python', 'Autonomous Robotics', 'Simulation'],
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>`
+      },
+      {
+        id: 'six-cyl-engine',
+        title: 'Six-Cylinder Engine 3D Model & FEA',
+        category: 'cad-sim',
+        categoryLabel: 'CAD & Simulation',
+        badge: 'CAD / FEA',
+        shortDesc: 'Detailed 3D CAD modeling of a six-cylinder engine in AutoCAD paired with comprehensive stress and strain finite element evaluations in ANSYS.',
+        fullDesc: 'Created a multi-component 3D assembly of a six-cylinder internal combustion engine in AutoCAD, followed by structural finite element analysis (FEA) in ANSYS to evaluate stress concentrations, strain distribution, and safety factors under load.',
+        highlights: [
+          'Modeled detailed geometry and mechanical assemblies of a six-cylinder engine in AutoCAD.',
+          'Executed static structural stress and strain simulations using ANSYS.',
+          'Assessed critical load paths to verify component durability and structural integrity.'
+        ],
+        tags: ['AutoCAD', 'ANSYS', '3D Modeling', 'FEA'],
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/></svg>`
+      },
+      {
+        id: 'hvac-system',
+        title: 'Energy-Efficient HVAC System Design',
+        category: 'cad-sim',
+        categoryLabel: 'CAD & Simulation',
+        badge: 'Thermal Eng.',
+        shortDesc: 'Engineered an HVAC system incorporating heat recovery ventilation, airflow layout optimization, and detailed thermal load calculations.',
+        fullDesc: 'Designed a sustainable HVAC system focused on reducing energy consumption while maintaining optimal indoor air quality. Integrated heat recovery ventilation (HRV) units with optimized duct airflow routing based on rigorous thermal load calculations.',
+        highlights: [
+          'Performed detailed heating and cooling thermal load calculations.',
+          'Incorporated heat recovery ventilation (HRV) to minimize energy losses.',
+          'Optimized airflow layout to improve distribution efficiency and reduce pressure drops.'
+        ],
+        tags: ['HVAC', 'Thermal Analysis', 'Heat Recovery', 'CAD'],
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`
+      },
+      {
+        id: 'rc-boat',
+        title: 'Water Contamination Surveillance RC Boat',
+        category: 'iot-hw',
+        categoryLabel: 'IoT & Hardware',
+        badge: 'IoT System',
+        shortDesc: 'Developed a remote-controlled surveillance boat equipped with real-time cloud-based water quality data monitoring.',
+        fullDesc: 'Built an agile remote-controlled surface vessel designed for environmental monitoring. Onboard sensors continuously capture water quality metrics and transmit data to a cloud platform for real-time surveillance and analysis.',
+        highlights: [
+          'Designed and assembled the RC boat hull and propulsion electronics.',
+          'Integrated water quality sensing modules for continuous monitoring.',
+          'Established real-time cloud-based telemetry for remote data visualization.'
+        ],
+        tags: ['IoT', 'Cloud Monitoring', 'Sensors', 'RC Prototyping'],
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>`
+      },
+      {
+        id: 'hazard-bot',
+        title: 'Automated Hazard Inspection Rover',
+        category: 'robotics-ai',
+        categoryLabel: 'Robotics & Diagnostics',
+        badge: 'Robotics',
+        shortDesc: 'Built an automated hazard inspection rover designed to detect environmental risks autonomously.',
+        fullDesc: 'Developed an autonomous mobile rover combining embedded hardware with sensor-driven detection capabilities to identify potential hazards in industrial or confined environments, enhancing operational safety.',
+        highlights: [
+          'Integrated automated hazard detection logic with robotic navigation.',
+          'Designed for real-time situational awareness and risk identification.',
+          'Bridges mechanical actuation with control and sensing systems.'
+        ],
+        tags: ['Sensor Fusion', 'Robotics', 'Automation', 'Safety'],
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`
+      },
+      {
+        id: 'laptop-exhaust',
+        title: 'Custom Laptop Exhaust Flow Optimizer',
+        category: 'iot-hw',
+        categoryLabel: 'IoT & Hardware',
+        badge: 'Hardware',
+        shortDesc: 'Designed and built a custom airflow optimization attachment for laptop thermal management.',
+        fullDesc: 'Engineered a bespoke mechanical attachment to channel and accelerate exhaust airflow away from high-performance laptops, reducing thermal throttling during heavy CAD, FEA, and simulation workloads.',
+        highlights: [
+          'Applied fluid dynamics principles to design an ergonomic exhaust channel.',
+          'Fabricated and tested the custom attachment on real laptop thermal loads.',
+          'Improved heat dissipation consistency during compute-intensive engineering tasks.'
+        ],
+        tags: ['Thermal Management', 'Airflow Design', 'Prototyping', 'CAD'],
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`
+      }
+    ];
+
+    const projectsGrid = document.getElementById('projectsGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    // Render Project Cards
+    function renderProjects(filter = 'all') {
+      const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+      projectsGrid.innerHTML = filtered.map(project => `
+        <article
+          class="project-card group relative flex flex-col justify-between rounded-xl bg-slate-900/80 border border-slate-800 p-6 hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+          data-id="${project.id}"
+          role="button"
+          tabindex="0"
+          aria-label="Open details for ${project.title}"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-11 h-11 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:bg-cyan-500/20 transition-colors">
+                ${project.icon}
+              </div>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded bg-slate-800 text-cyan-300 border border-slate-700 uppercase tracking-wider">
+                ${project.badge}
+              </span>
+            </div>
+
+            <div class="font-mono text-[11px] text-slate-400 uppercase tracking-wider mb-1">
+              ${project.categoryLabel}
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors leading-snug">
+              ${project.title}
+            </h3>
+            <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+              ${project.shortDesc}
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <div class="flex flex-wrap gap-1.5">
+              ${project.tags.slice(0, 2).map(tag => `<span class="text-[11px] px-2 py-0.5 rounded bg-slate-950/70 text-slate-300 border border-slate-800">${tag}</span>`).join('')}
+            </div>
+            <span class="font-mono text-xs text-cyan-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+              Specs
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+        </article>
+      `).join('');
+
+      // Attach click & keyboard listeners to newly rendered cards
+      document.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', () => openModal(card.dataset.id));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(card.dataset.id);
+          }
+        });
+      });
+    }
+
+    // Filter Button Logic
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('active', 'bg-cyan-500', 'text-slate-950', 'border-cyan-400');
+          b.classList.add('bg-slate-900', 'text-slate-300', 'border-slate-700');
+        });
+        btn.classList.add('active', 'bg-cyan-500', 'text-slate-950', 'border-cyan-400');
+        btn.classList.remove('bg-slate-900', 'text-slate-300', 'border-slate-700');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Modal Logic
+    const modal = document.getElementById('projectModal');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalHighlights = document.getElementById('modalHighlights');
+    const modalTags = document.getElementById('modalTags');
+
+    function openModal(id) {
+      const p = projects.find(item => item.id === id);
+      if (!p) return;
+      modalCategory.textContent = `${p.categoryLabel} // ${p.badge}`;
+      modalTitle.textContent = p.title;
+      modalDescription.textContent = p.fullDesc;
+      modalHighlights.innerHTML = p.highlights.map(item => `
+        <li class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-cyan-400 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+          </svg>
+          <span>${item}</span>
+        </li>
+      `).join('');
+      modalTags.innerHTML = p.tags.map(tag => `
+        <span class="px-3 py-1 rounded-md bg-slate-800 border border-slate-700 font-mono text-xs text-cyan-300">${tag}</span>
+      `).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('modalCloseFooter').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden');
+      menuIconClose.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Contact Form Submission Feedback
+    const contactForm = document.getElementById('contactForm');
+    const formFeedback = document.getElementById('formFeedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formFeedback.classList.remove('hidden');
+      contactForm.reset();
+      setTimeout(() => {
+        formFeedback.classList.add('hidden');
+      }, 6000);
+    });
+
+    // Initial render
+    renderProjects('all');
+  </script>
+</body>
+</html>
